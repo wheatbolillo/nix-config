@@ -3,8 +3,6 @@
   pkgs,
   ...
 }: {
-  nix.package = pkgs.lixPackageSets.stable.lix;
-
   # inherit (a) x y;
   # x = a.x; y = a.y;
   nixpkgs.overlays = [
@@ -18,6 +16,7 @@
         ;
     })
   ];
+  nixpkgs.config.allowUnfree = true;
 
   systemd.user.enable = pkgs.stdenv.hostPlatform.isLinux;
   imports = [
