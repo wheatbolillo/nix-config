@@ -1,0 +1,7 @@
+{pkgs, ...}: {
+  home.packages = with pkgs; [firefox];
+  programs.firefox = {
+    enable = true;
+    package = pkgs.firefox;
+  };
+}
