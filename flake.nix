@@ -37,6 +37,7 @@
         home-manager.nixosModules.home-manager
         {
           home-manager = {
+            useGlobalPkgs = false;
             useUserPackages = true;
             extraSpecialArgs = inputs // {username = "alecr";};
             users.alecr = import ./home/home.nix;
