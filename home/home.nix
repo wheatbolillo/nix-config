@@ -17,7 +17,7 @@
     })
   ];
   nixpkgs.config.allowUnfree = true;
-
+  home.enableNixpkgsReleaseCheck = true;
   systemd.user.enable = pkgs.stdenv.hostPlatform.isLinux;
   imports = [
     # If you want to use home-manager modules from other flakes (such as nix-colors):

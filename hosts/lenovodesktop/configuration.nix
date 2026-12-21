@@ -43,7 +43,6 @@
   services.displayManager.sddm.wayland.enable = true;
   services.desktopManager.plasma6.enable = true;
   services.displayManager.defaultSession = "plasma";
-  programs.niri.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
