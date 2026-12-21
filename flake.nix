@@ -27,6 +27,19 @@
     sops-nix,
     ...
   } @ inputs: {
+    # inherit (a) x y;
+    # x = a.x; y = a.y;
+    nixpkgs.overlays = [
+      (final: prev: {
+        inherit
+          (prev.lixPackageSets.stable)
+          nixpkgs-review
+          nix-eval-jobs
+          nix-fast-build
+          colmena
+          ;
+      })
+    ];
     # Please replace my-nixos with your hostname
     nixosConfigurations.alecs-computer = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -65,17 +78,6 @@
       ];
       # inherit (a) x y;
       # x = a.x; y = a.y;
-      nixpkgs.overlays = [
-        (final: prev: {
-          inherit
-            (prev.lixPackageSets.stable)
-            nixpkgs-review
-            nix-eval-jobs
-            nix-fast-build
-            colmena
-            ;
-        })
-      ];
     };
   };
 }
