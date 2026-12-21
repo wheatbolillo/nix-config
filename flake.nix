@@ -32,8 +32,7 @@
       system = "x86_64-linux";
       modules = [
         ./hosts/lenovodesktop/configuration.nix
-        (import
-          ./lix.nix)
+        ./lix.nix
         # make home-manager as a module of nixos
         # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
         home-manager.nixosModules.home-manager
