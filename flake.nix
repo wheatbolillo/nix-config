@@ -16,19 +16,6 @@
 
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-    # inherit (a) x y;
-    # x = a.x; y = a.y;
-    nixpkgs.overlays = [
-      (final: prev: {
-        inherit
-          (prev.lixPackageSets.stable)
-          nixpkgs-review
-          nix-eval-jobs
-          nix-fast-build
-          colmena
-          ;
-      })
-    ];
 
     # home-manager, used for managing user configuration
   };
@@ -75,6 +62,19 @@
           };
           */
         }
+      ];
+      # inherit (a) x y;
+      # x = a.x; y = a.y;
+      nixpkgs.overlays = [
+        (final: prev: {
+          inherit
+            (prev.lixPackageSets.stable)
+            nixpkgs-review
+            nix-eval-jobs
+            nix-fast-build
+            colmena
+            ;
+        })
       ];
     };
   };
