@@ -4,7 +4,7 @@
   inputs = {
     # NixOS official package source, using the nixos-26.05 branch here
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    # home-manager, used for managing user configuration
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       # The `follows` keyword in inputs is used for inheritance.
@@ -13,8 +13,24 @@
       # to avoid problems caused by different versions of nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    # inherit (a) x y;
+    # x = a.x; y = a.y;
+    nixpkgs.overlays = [
+      (final: prev: {
+        inherit
+          (prev.lixPackageSets.stable)
+          nixpkgs-review
+          nix-eval-jobs
+          nix-fast-build
+          colmena
+          ;
+      })
+    ];
+
+    # home-manager, used for managing user configuration
   };
 
   outputs = {
