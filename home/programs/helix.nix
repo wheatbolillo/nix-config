@@ -8,7 +8,6 @@
     ormolu
     alejandra
     statix
-    kdePackages.qtdeclarative
   ];
   programs.helix = {
     enable = true;
